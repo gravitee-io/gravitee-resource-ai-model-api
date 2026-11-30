@@ -1,3 +1,16 @@
+# [3.0.0](https://github.com/gravitee-io/gravitee-resource-ai-model-api/compare/2.4.0...3.0.0) (2026-11-30)
+
+
+* feat!: provide the inference api from the gateway ([b92fec0](https://github.com/gravitee-io/gravitee-resource-ai-model-api/commit/b92fec0f431a67090bb64d7d57e22ce8222e0548)), closes [gravitee-io/gravitee-api-management#23413](https://github.com/gravitee-io/gravitee-api-management/issues/23413)
+
+
+### BREAKING CHANGES
+
+* gravitee-inference-api is now a provided dependency. A
+plugin that uses it directly, such as an AiTextModelResource
+implementation, must declare it, and needs a gateway that ships it in
+its lib.
+
 # [2.4.0](https://github.com/gravitee-io/gravitee-resource-ai-model-api/compare/2.3.1...2.4.0) (2026-11-26)
 
 
