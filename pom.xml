@@ -72,6 +72,7 @@
             <groupId>io.gravitee.inference.api</groupId>
             <artifactId>gravitee-inference-api</artifactId>
             <version>${gravitee-inference-api.version}</version>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Vert.x dependencies -->
