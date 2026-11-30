@@ -9,15 +9,18 @@ image:https://f.hubspotusercontent40.net/hubfs/7600448/gravitee-github-button.jp
 == Compatibility matrix
 
 |===
-| Plugin version | APIM            | Java version
+| Plugin version | APIM             | Java version
 
-| 2.x            | 4.8.2 to latest | 21
-| 1.x            | 4.8.0 to 4.8.1  | 21
+| 3.x            | 4.14.x to latest | 21
+| 2.x            | 4.8.2 to latest  | 21
+| 1.x            | 4.8.0 to 4.8.1   | 21
 |===
 
 The *Java version* column is the bytecode level of the latest release of each line, which sets the minimum runtime able to load the artifact.
 
-This API is bundled by the model plugins that build on it, not supplied by the gateway, so its own compatibility is the bytecode level alone.
+This API is bundled by the model plugins that build on it. Up to 2.x, it also bundles `gravitee-inference-api`, so its own compatibility is the bytecode level alone.
+
+From 3.x, `gravitee-inference-api` is a `provided` dependency: the gateway must ship it in its lib, which it does from the 4.14.x release that includes https://github.com/gravitee-io/gravitee-api-management/pull/23413[gravitee-api-management#23413] (4.14.0 and 4.14.1 do not). A plugin that uses `gravitee-inference-api` directly, such as an `AiTextModelResource` implementation, declares it itself, as `provided`.
 
 == Description
 This repository defines the interface to be implemented by model provider libraries in order to supply AI models to the Gravitee.io APIM Policies.

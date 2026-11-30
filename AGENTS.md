@@ -12,9 +12,10 @@ changelog by hand.
 that supply one. It holds no model: each resource plugin (`gravitee-resource-ai-model-text-classification`,
 `-token-classification`, `-token-classification-remote`, `-text-embedding`, `-decision`) implements one of its resource
 contracts, and each policy
-(`gravitee-policy-ai-prompt-guard-rails`, `-pii-filtering`, `-ai-semantic-caching`, the guardrails) calls it. The
-gateway does not supply this API: every plugin bundles its own copy, so a change here only reaches a plugin when it
-upgrades its dependency.
+(`gravitee-policy-ai-prompt-guard-rails`, `-pii-filtering`, `-ai-semantic-caching`, the guardrails) calls it. Every
+plugin bundles its own copy of this API. The gateway also ships one in its lib, together with
+`gravitee-inference-api`, from the 4.14.x release that includes gravitee-io/gravitee-api-management#23413; the
+gateway's copy is resolved first, so a change here reaches a plugin only once both it and the gateway upgrade.
 
 - `AiTextModelResource`: a model run by the gateway inference service (`gravitee-inference-api`). On start it loads
   the model through an `InferenceServiceClient` over the Vert.x event bus, waiting up to
@@ -60,10 +61,9 @@ upgrades its dependency.
 - Do not validate in the records what the model answers (probability bounds, a choice among those asked): the
   implementation checks the model output and fails with a `ModelInvokeException`, not an `IllegalArgumentException`.
 - Javadoc every public type, record component and method: the plugins are written against it.
-- Dependencies are `provided` (Vert.x, RxJava, resource API, Spring, Lombok, SLF4J): the gateway supplies them. The
-  exception is `gravitee-inference-api`, which the gateway does not supply: it is a `compile` dependency so that every
-  plugin bundles it through this API. Do not add another runtime dependency that every plugin would have to bundle
-  without a strong reason.
+- Dependencies are `provided` (Vert.x, RxJava, resource API, `gravitee-inference-api`, Spring, Lombok, SLF4J): the
+  gateway supplies them. Do not add a runtime dependency that every plugin would have to bundle without a strong
+  reason.
 
 ## Build and test
 
