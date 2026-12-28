@@ -1,3 +1,10 @@
+# [3.1.0](https://github.com/gravitee-io/gravitee-resource-ai-model-api/compare/3.0.0...3.1.0) (2026-12-28)
+
+
+### Features
+
+* tell a request too large for a model from its other failures ([b1c0db7](https://github.com/gravitee-io/gravitee-resource-ai-model-api/commit/b1c0db7b672e3e4fe3363d14b15d75e38151ab51))
+
 # [3.0.0](https://github.com/gravitee-io/gravitee-resource-ai-model-api/compare/2.4.0...3.0.0) (2026-11-30)
 
 
